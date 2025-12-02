@@ -143,16 +143,30 @@ function submitQuote(e) {
   const serviceDescription = document.getElementById("serviceDescription").value
 
   // Create WhatsApp message
-  const message =
-    `*Nova Solicitação de Orçamento*%0A%0A` +
-    `*Serviço:* ${serviceName}%0A` +
-    `*Nome:* ${clientName}%0A` +
-    `*Telefone:* ${clientPhone}%0A` +
-    `*Email:* ${clientEmail}%0A` +
-    `*Descrição:* ${serviceDescription}`
+  function enviarOrcamento() {
+  const dados = {
+    nome: document.querySelector("#nome").value,
+    email: document.querySelector("#email").value,
+    telefone: document.querySelector("#telefone").value,
+    mensagem: document.querySelector("#mensagem").value
+  };
 
-  // Open WhatsApp with pre-filled message
-  window.open(`https://wa.me/5519989599329?text=${message}`, "_blank")
+  const painelURL = "https://caiodiniz-dev.github.io/ADMBroup/";
+
+  const janela = window.open(painelURL, "_blank");
+
+  // garante que a aba terminou de abrir
+  const intervalo = setInterval(() => {
+    try {
+      janela.postMessage(dados, painelURL); 
+      clearInterval(intervalo);
+      alert("Orçamento enviado!");
+    } catch (e) {
+      console.log("Aguardando painel carregar…");
+    }
+  }, 500);
+}
+
 
   // Show success message
   alert("Sua solicitação foi enviada! Entraremos em contato em breve.")
@@ -205,3 +219,4 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   }, 100)
 })
+
