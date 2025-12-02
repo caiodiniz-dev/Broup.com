@@ -17,6 +17,31 @@ hamburger.addEventListener("click", () => {
   hamburger.classList.toggle("active")
 })
 
+function enviarOrcamento() {
+  const dados = {
+    nome: document.querySelector("#nome").value,
+    email: document.querySelector("#email").value,
+    telefone: document.querySelector("#telefone").value,
+    mensagem: document.querySelector("#mensagem").value
+  };
+
+  const painelURL = "https://caiodiniz-dev.github.io/ADMBroup/";
+
+  const janela = window.open(painelURL, "_blank");
+
+  // garante que a aba terminou de abrir
+  const intervalo = setInterval(() => {
+    try {
+      janela.postMessage(dados, painelURL); 
+      clearInterval(intervalo);
+      alert("Orçamento enviado!");
+    } catch (e) {
+      console.log("Aguardando painel carregar…");
+    }
+  }, 500);
+}
+
+
 // Close mobile menu when clicking on a link
 document.querySelectorAll(".nav-link").forEach((link) => {
   link.addEventListener("click", () => {
@@ -219,4 +244,5 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   }, 100)
 })
+
 
